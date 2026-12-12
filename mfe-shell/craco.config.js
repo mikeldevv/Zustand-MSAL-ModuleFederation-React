@@ -8,8 +8,8 @@ module.exports = {
           name: "mfe_shell",
           filename: "remoteEntry.js",
           remotes: {
-            mfeA: "mfeA@http://localhost:3001/remoteEntry.js",
-            mfeB: "mfeB@http://localhost:3002/remoteEntry.js",
+            mfeA: `mfeA@${process.env.MFE_A_REMOTE_URL || "http://localhost:3001/remoteEntry.js"}`,
+            mfeB: `mfeB@${process.env.MFE_B_REMOTE_URL || "http://localhost:3002/remoteEntry.js"}`,
           },
           exposes: {
             "./useThemeStore": "./src/store/useThemeStore.ts",
