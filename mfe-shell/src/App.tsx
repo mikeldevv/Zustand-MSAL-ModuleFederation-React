@@ -16,11 +16,7 @@ const App = () => {
 
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
-  useEffect(() => {
-  listenForLogoutRequestFromMFE(() => {
-    logout();
-  });
-}, [logout]);
+  useEffect(() => listenForLogoutRequestFromMFE(() => { logout(); }), [logout]);
 
   return (
     <FluentProviderWrapper>
