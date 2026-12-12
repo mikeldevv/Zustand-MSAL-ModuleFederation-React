@@ -3,7 +3,7 @@ const { ModuleFederationPlugin } = require("webpack").container;
 module.exports = {
   webpack: {
     configure: (config) => {
-      config.output.publicPath = "http://localhost:3001/";
+      config.output.publicPath = process.env.MFE_A_PUBLIC_PATH || "http://localhost:3001/";
 
       if (!config.plugins) {
         config.plugins = [];
@@ -14,7 +14,7 @@ module.exports = {
           name: "mfeA",
           filename: "remoteEntry.js",
           remotes: {
-            mfe_shell: "mfe_shell@http://localhost:3000/remoteEntry.js",
+            mfe_shell: `mfe_shell@${process.env.MFE_SHELL_REMOTE_URL || "http://localhost:3000/remoteEntry.js"}`,
           },
           exposes: {
             "./MfeAApp": "./src/MfeAApp",
