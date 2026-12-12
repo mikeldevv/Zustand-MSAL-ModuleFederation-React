@@ -55,3 +55,21 @@ Run npm run build and npm test in each application to check the individual packa
 - Review dependency compatibility and configuration hygiene before deployment.
 
 Build and test execution has not been verified as part of this documentation refresh.
+
+## Deployment configuration and resilience
+
+Set these build-time variables in the process environment before running CRACO (local defaults are unchanged):
+
+| Variable | Used by |
+| --- | --- |
+| MFE_A_REMOTE_URL | Shell; full remoteEntry.js URL |
+| MFE_B_REMOTE_URL | Shell; full remoteEntry.js URL |
+| MFE_SHELL_REMOTE_URL | Both remotes; full remoteEntry.js URL |
+| MFE_A_PUBLIC_PATH | Remote A; asset base URL with trailing slash |
+| MFE_B_PUBLIC_PATH | Remote B; asset base URL with trailing slash |
+
+Use trusted HTTPS origins for deployment. These are build-time settings, not runtime discovery. Configure the MSAL redirect independently.
+
+Each lazy remote route has an error boundary to retain shell navigation when a remote fails to load or render. Reloading retries the application; automatic recovery is not implemented. Logout event subscriptions are cleaned up on effect teardown.
+
+From mfe-shell, run `npm test -- --watchAll=false --runInBand shellEvents.test RemoteErrorBoundary.test`. Also stop one remote, navigate to its route, verify shell navigation, restart the remote and reload. These checks have not yet been executed for this change.
